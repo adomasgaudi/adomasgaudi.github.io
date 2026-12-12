@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Project List</title>
-<meta name="claude:search" content="A minimal personal profile page listing selected projects from a CV. Each row has a small picture whose size shows how big the project is, a title, a short description and a star on standout work, with LinkedIn and GitHub links at the end. A link-in-bio or portfolio index.">
+<meta name="claude:search" content="A minimal personal profile page listing selected projects. Each row has a small picture whose size shows how big the project is, a title, a short description and a star on standout work. A link-in-bio or portfolio index.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#111;--mute:#767676;--acc:#d94300}
@@ -18,22 +18,17 @@ img{object-fit:cover;border-radius:6px;flex:none;display:block}
 .x{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .t{font-weight:500}.e3 .t{font-size:20px}.e1 .t{font-size:15px}
 .s{color:var(--acc);font-size:13px}.d{color:var(--mute);font-size:14px}
-.o{display:flex;gap:20px;font-size:14px}.o a{color:var(--mute)}.o a:hover{color:var(--acc)}
 @media(max-width:480px){.e3 img{width:112px;height:70px}.e2 img{width:72px;height:45px}.r{gap:14px}}
 </style></head><body><main>
 <p>My Project List</p>
 <ul id="l"></ul>
-<p class="o"><a href="https://www.linkedin.com/in/adomas-g-0738b487/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/adomasgaudi" target="_blank" rel="noopener">GitHub</a></p>
 </main>
 <script>
 {
 // [title, description, url, image, effort 3 big / 2 medium / 1 small, standout]
 const P=[
 ['Market Analytics','Market data for Lithuania’s marketing sector','https://marketanalytics.lt','market.jpg',3,1],
-['Reactive Slides','React 19 slide engine','','slides.svg',3,0],
-['Coloseum','Next.js and TypeScript app','','coloseum.svg',3,0],
-['Strength Level tracker','Models 20 lifters’ strength progress','','strength.svg',3,1],
-['Physics timeline','Key discoveries in physics','','physics.svg',3,0]];
+['Quantum map','Quantum mechanics & computing','https://adomasgaudi.github.io/quantum-map/','quantum-map.jpg',3,0]];
 document.getElementById('l').innerHTML=P.map(([t,d,u,i,e,s])=>{
   const inner=`<img src="img/${i}" alt=""><span class="x"><span class="t">${t}</span>${s?'<span class="s" aria-label="Standout">★</span>':''}<span class="d">${d}</span></span>`;
   return `<li class="e${e}">${u?`<a class="r" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="r">${inner}</div>`}</li>`;
