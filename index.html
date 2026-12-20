@@ -28,7 +28,8 @@ img{object-fit:cover;border-radius:6px;flex:none;display:block}
 // [title, description, url, image, effort 3 big / 2 medium / 1 small, standout]
 const P=[
 ['Market Analytics','Market data for Lithuania’s marketing sector','https://marketanalytics.lt','market.jpg',3,1],
-['Quantum map','Quantum mechanics & computing','https://adomasgaudi.github.io/quantum-map/','quantum-map.jpg',3,0]];
+['Quantum map','Quantum mechanics & computing','https://adomasgaudi.github.io/quantum-map/','quantum-map.jpg',3,0],
+['Penfeel','A fountain pen for the web','https://adomasgaudi.github.io/penfeel/','penfeel.jpg',2,0]];
 document.getElementById('l').innerHTML=P.map(([t,d,u,i,e,s])=>{
   const inner=`<img src="img/${i}" alt=""><span class="x"><span class="t">${t}</span>${s?'<span class="s" aria-label="Standout">★</span>':''}<span class="d">${d}</span></span>`;
   return `<li class="e${e}">${u?`<a class="r" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="r">${inner}</div>`}</li>`;
