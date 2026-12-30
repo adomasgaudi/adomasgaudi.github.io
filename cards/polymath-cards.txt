@@ -1,0 +1,65 @@
+#separator:tab
+#html:false
+#columns:Front	Back	Sentence	Note
+abelian group	A group where order never matters: $ab = ba$ for all $a, b$ in it.	The nonzero rationals under multiplication form an {{abelian group}}.	
+A non-abelian group made from rational numbers	Invertible $2\times 2$ matrices with rational entries, under multiplication.		In general $AB \ne BA$.
+abelian number	A positive whole number $n$ for which every group of size $n$ is abelian.	The numbers 1, 2, 3, 4 and 5 are each an {{abelian number}}.	
+Why is 6 not an abelian number?	The symmetries of a triangle form a group of size 6 that is not abelian.		A turn and then a flip is not the same as the flip and then the turn.
+field	A number system where you can add, subtract, multiply and divide (except by 0), with the usual rules.	The integers mod 5 form a {{field}}.	
+Which two abelian groups sit inside every field?	All its elements under addition, and its nonzero elements under multiplication.		
+field extension	A bigger field that contains a smaller one, with the same addition and multiplication.	$\mathbb{Q}(\sqrt2)$ is a {{field extension}} of $\mathbb{Q}$.	
+What are the elements of $\mathbb{Q}(\sqrt2)$?	All $a + b\sqrt2$ with $a, b$ rational.		
+Write $\dfrac{1}{1+\sqrt2}$ without a fraction	$\sqrt2 - 1$		Because $(\sqrt2+1)(\sqrt2-1) = 1$.
+degree of a field extension	The dimension of the bigger field as a vector space over the smaller one.		$[\mathbb{Q}(\sqrt2):\mathbb{Q}] = 2$, with basis $1, \sqrt2$.
+Galois group	The group of symmetries of the bigger field that leave every element of the smaller field where it is.	The {{Galois group}} of $\mathbb{Q}(\sqrt2)$ over $\mathbb{Q}$ has two elements: do nothing, and swap $\sqrt2$ with $-\sqrt2$.	
+abelian extension	A Galois extension whose Galois group is abelian.	$\mathbb{Q}(\sqrt2)$ is an {{abelian extension}} of $\mathbb{Q}$.	
+Why do all the roots of $x^3 - 2$ together give a non-abelian extension of $\mathbb{Q}$?	The Galois group shuffles the three roots in all 6 ways, and those shuffles do not commute.		
+What does multiplying by $i$ do to the plane?	It turns it by a quarter turn.		Twice is a half turn, so $i^2 = -1$.
+What can complex numbers do that plain 2D vectors cannot?	Multiply to give another of the same kind, and divide.		Adding, and scaling by real numbers, is the same for both.
+Degree of $\mathbb{C}$ over $\mathbb{R}$, and a basis	Degree 2, with basis $1, i$.		
+Geometric product $ab$ of two vectors	$ab = a\cdot b + a\wedge b$		A number (the dot product) plus a bivector.
+bivector	An oriented piece of plane: a directed area, as a vector is a directed length.	The outer product $a\wedge b$ of two vectors is a {{bivector}}.	
+$(e_1e_2)^2$ for perpendicular unit vectors	$-1$		$e_1e_2e_1e_2 = -e_1e_1e_2e_2 = -1$: swapping perpendicular vectors changes the sign.
+Square of a vector in Euclidean space (geometric product)	Its length squared, so never negative.		That is why a vector is not an imaginary number.
+What are the complex numbers in 2D geometric algebra?	A number plus a bivector.		They act on vectors by turning and stretching them.
+Inverse of a nonzero vector $v$ (geometric product)	$v^{-1} = \dfrac{v}{|v|^2}$		
+How many independent bivector planes are there in 3D, and what do they give together with numbers?	Three. They give the quaternions.		
+Who first had the idea of the bivector, where and when?	Hermann Grassmann, in his Ausdehnungslehre, 1844.		
+Why did Grassmann want directed areas?	For an algebra of geometry in any number of dimensions, without coordinates.		
+What did William Kingdon Clifford do in 1878?	He joined Grassmann’s outer product with ideas from Hamilton’s quaternions: geometric algebra.		
+leading coefficient	The number in front of the highest power.	In $3x^2 - 5x + 1$ the {{leading coefficient}} is 3.	
+minimal polynomial of a number	The polynomial of lowest degree with rational coefficients and leading coefficient 1 that has the number as a root.		For $\sqrt2$ it is $x^2 - 2$.
+conjugates of an algebraic number	All the roots of its minimal polynomial.		Algebra with rational numbers alone cannot tell them apart.
+Conjugates of $\sqrt2$ over $\mathbb{Q}$	$\sqrt2$ and $-\sqrt2$		
+Conjugates of $\sqrt[3]{2}$ over $\mathbb{Q}$	$\sqrt[3]{2},\ \sqrt[3]{2}\,\omega,\ \sqrt[3]{2}\,\omega^2$		Here $\omega^3 = 1$ and $\omega \ne 1$. Changing the sign of $i$ alone leaves $\sqrt[3]{2}$ where it is, so it does not find them.
+algebraic integer	A root of a polynomial with integer coefficients and leading coefficient 1.	$\sqrt2$ is an {{algebraic integer}}, and $\tfrac12$ is not.	
+root of unity	A number $\zeta$ with $\zeta^n = 1$ for some whole $n \ge 1$.	$i$ is a {{root of unity}}, since $i^4 = 1$.	
+transcendental number	A number that is not a root of any nonzero polynomial with integer coefficients.	$\pi$ is a {{transcendental number}}.	
+What does the word “conjugate” literally mean?	Yoked together.		Latin con (together) and iugum (yoke).
+Earliest known use of “conjugate” for $a+bi$ and $a-bi$	Cauchy, Cours d’analyse, 1821 (“conjuguées”).		
+Mahler measure of $a(x-\alpha_1)\cdots(x-\alpha_d)$	$$M = |a|\prod_{k=1}^{d}\max(1, |\alpha_k|)$$		Only the roots outside the unit circle count.
+Mahler measure of $x^2 - x - 1$	$\dfrac{1+\sqrt5}{2} \approx 1.618$		The other root, about $-0.618$, lies inside the circle.
+Mahler measure of $x^2 - 4$	4		Both roots, 2 and $-2$, lie outside: $2\cdot 2$.
+Mahler measure as an average over the unit circle	$$M(p) = \exp\int_0^1 \log\left|p(e^{2\pi i t})\right| dt$$		That this equals the product over the roots is Jensen’s formula.
+$M(PQ) = {?}$	$M(P)\,M(Q)$		Logarithms turn products into sums, and averages add up.
+house of an algebraic number $\alpha$	The largest absolute value among its conjugates: $\max_k |\alpha_k|$.		Written as $\alpha$ under a roof.
+Chain of inequalities between house and $M(\alpha)$, for a nonzero algebraic integer of degree $d$	$1 \le \text{house} \le M(\alpha) \le \text{house}^d$		
+Why is the house of a nonzero algebraic integer at least 1?	The product of its conjugates is a nonzero integer, so they cannot all be smaller than 1.		
+Kronecker’s theorem on nonzero algebraic integers	$M(\alpha) = 1 \iff \text{house} = 1 \iff \alpha$ is a root of unity.		
+Lehmer’s question (still open)	For integer polynomials: can $M$ be greater than 1 but as close to 1 as you like?		
+Smallest known Mahler measure above 1	$1.17628\ldots$		From $x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$, found by Lehmer in 1933.
+Where are the 10 roots of Lehmer’s polynomial?	One outside the unit circle, one inside, eight on it.		
+What does the Schinzel–Zassenhaus conjecture say?	If a nonzero algebraic integer of degree $d$ is not a root of unity, its house is at least $1 + c/d$, for a fixed $c > 0$.		Dimitrov proved it in 2019.
+Dimitrov’s bound (2019)	$\text{house} \ge 2^{1/(4d)}$, unless $\alpha$ is 0 or a root of unity.		Here $\alpha$ is an algebraic integer of degree $d$.
+House and Mahler measure of a root of $x^d - 2$	House $2^{1/d}$, and $M = 2$.		So no lower bound for the house can shrink more slowly than about $1/d$.
+What was Lehmer looking for in his 1933 paper?	Large primes.		
+Pierce numbers of a polynomial with leading coefficient 1 and roots $\alpha_k$	$$\Delta_n = \prod_k (\alpha_k^n - 1)$$		For $x - 2$ these are the Mersenne numbers $2^n - 1$.
+Why did Lehmer want $M$ to be small?	Pierce numbers grow about like $M^n$. Slower growth leaves more numbers small enough to test for primes.		
+The prime Lehmer gave as his example from $x^3 - x - 1$, and its $n$	$3\,233\,514\,251\,032\,733$, at $n = 127$.		
+What was Lehmer’s number sieve of 1926 made of?	19 loops of bicycle chain.		
+Why did Mahler want his measure?	To give a new proof of Gelfond’s inequality on the size of products of polynomials, which is used for transcendental numbers.		
+Why is the biggest coefficient a poor size for polynomials?	It does not multiply. $(x+1)^2 = x^2 + 2x + 1$: size 1 times size 1 gives 2.		
+What was Johan Jensen’s day job?	Engineer at the Copenhagen Telephone Company.		He published his formula in 1899 and hoped that it would prove the Riemann hypothesis.
+In which years did Mahler publish the papers with his measure?	1960 and 1962.		Almost thirty years after Lehmer used the same quantity.
+How did Kurt Mahler get from a factory to a university?	His father had his writings passed on to Felix Klein, whose assistant Carl Siegel said that he should study.		
+Who brought Mahler to Manchester in 1933?	Louis Mordell.		Hitler had come to power before Mahler could begin his post at Königsberg.

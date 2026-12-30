@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths cards</title>
+<meta name="claude:search" content="Spaced repetition flashcards on groups, fields, conjugates, bivectors, Mahler measure and the history of Lehmer and Mahler. A person sees a question, shows the answer, presses Forgot or Good, and the card comes back after 30 seconds up to 30 days. White page, LaTeX-style type. Also known as an SRS deck, Anki-style review or maths flashcards.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.2.2/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.2.2/latin-700.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+/* The look of Polymath: the card is set like LaTeX, the tools are plain, one blue for the main action, orange for Forgot. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0b);--ink:light-dark(#0b0b0c,#f3f4f6);--mute:light-dark(#5a5a60,#b0b4bc);--line:light-dark(#dcdce0,#34363a);--hover:light-dark(#f4f4f5,#1b1c1e);--acc:light-dark(#125bd6,#8cb7ff);--on:light-dark(#fff,#0a0a0b);--or:light-dark(#c2410c,#ffb87c);--serif:"CMU Serif","Latin Modern Roman",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+button{min-height:44px;padding:0 16px;cursor:pointer;font-weight:500;touch-action:manipulation}
+@media(hover:hover){button:hover{background:var(--hover)}}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+@media(hover:hover){button.main:hover{background:var(--acc);filter:brightness(1.1)}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,p{margin:0}.mute{color:var(--mute)}
+.katex{font-size:1.04em}.katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;font-weight:600;flex:1;white-space:nowrap}
+nav{display:flex}nav button{font-size:15px;border-radius:0;padding:0 14px}nav button:first-child{border-radius:6px 0 0 6px}nav button:last-child{border-radius:0 6px 6px 0;border-left:0}
+nav [aria-pressed=true]{color:var(--acc);font-weight:600}
+</style>
+<div id="app">
+<header><h1>Maths cards</h1><nav aria-label="Pages"><button type="button" id="go-review" aria-pressed="true">Review</button><button type="button" id="go-all" aria-pressed="false">All cards</button></nav></header>
+
+<style>
+#review{flex:1;display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:15px;min-height:56px}
+.top button{font-size:14px;min-height:40px;padding:0 12px}
+#card{flex:1;min-height:0;overflow-y:auto;font-family:var(--serif);font-size:21px;line-height:1.45;padding:clamp(12px,6vh,72px) 0 24px;outline:0}
+#front{font-size:clamp(25px,6.4vw,34px);line-height:1.3;text-wrap:balance;font-weight:500}
+#back{border-top:1px solid var(--ink);margin-top:26px;padding-top:22px;display:grid;gap:16px;overflow-wrap:break-word}
+#back .ex,#back .no{font-size:18px;color:var(--mute)}#back .ex b{color:var(--ink)}
+#steps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;padding:6px 0 10px;font-size:11.5px;color:var(--mute);text-align:center;white-space:nowrap}
+#steps i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:5px}
+#steps .past i{background:color-mix(in srgb,var(--acc) 45%,var(--bg))}#steps .now i{background:var(--acc)}#steps .now{color:var(--ink);font-weight:600}
+@media(max-width:520px){#steps span{visibility:hidden}#steps .now span,#steps div:first-child span,#steps div:last-child span{visibility:visible}}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 max(18px,env(safe-area-inset-bottom))}
+#acts button{min-height:56px;font-size:17px}#acts .wide{grid-column:1/3}
+#acts small{display:block;font-size:13px;font-weight:400}#acts .forgot{color:var(--or);border-color:color-mix(in srgb,var(--or) 45%,var(--bg))}
+</style>
+<main id="review" aria-label="Review">
+  <div class="top"><span id="count" class="mute">Loading the cards…</span><button type="button" id="undo" hidden>Undo</button></div>
+  <div id="card" tabindex="-1"><div id="front"></div><div id="back" hidden aria-live="polite"></div></div>
+  <div id="steps" role="img" hidden></div>
+  <div id="acts"></div>
+</main>
+
+<style>
+#all{flex:1;padding:16px 0 60px}
+#find{width:100%;min-height:44px;padding:0 12px;font-size:16px}
+#all h2{font-size:24px;line-height:1.25;font-weight:700;margin:34px 0 6px}
+#all .in{padding-left:24px}
+.c{border-bottom:1px solid var(--line);padding:12px 0}
+.c summary{cursor:pointer;display:flex;gap:14px;align-items:baseline;justify-content:space-between;list-style:none;font-family:var(--serif);font-size:18px}
+.c summary::-webkit-details-marker{display:none}
+.c summary em{flex:none;font:13px Geist,system-ui,sans-serif;color:var(--mute)}
+.c .a{font-family:var(--serif);font-size:17px;padding:8px 0 10px;display:grid;gap:8px}.c .a .no,.c .a .ex{color:var(--mute)}
+.c .b,.row{display:flex;flex-wrap:wrap;gap:8px}.c .b button{font-size:14px}
+#all textarea{width:100%;min-height:90px;padding:10px;font-size:16px;margin:10px 0}
+#all .in p{margin:0 0 10px}
+</style>
+<main id="all" hidden aria-label="All cards">
+  <label for="find" class="mute">Search the cards</label>
+  <input id="find" type="search" autocomplete="off">
+  <div id="list"></div>
+  <h2>Your progress</h2>
+  <div class="in">
+    <p id="where"></p>
+    <p>To move it to another browser, copy it here and paste it there. The newer answer for each card is kept.</p>
+    <div class="row"><button type="button" id="copy">Copy progress</button><button type="button" id="cards-copy">Copy cards for Polymath</button></div>
+    <label for="paste" class="mute" style="display:block;margin-top:14px">Paste progress</label>
+    <textarea id="paste" spellcheck="false"></textarea>
+    <button type="button" id="take">Bring it in</button>
+    <p id="said" role="status" style="margin-top:10px"></p>
+  </div>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), MIN = 60000, KEY = 'maths-cards-1', NEW = 8;
+
+// ---- when a card comes again: the ladder of "System - logic - Spaced repetition" ----
+// A card's record: { level: 'learning' | 'known', rows: [{ at, answer, ivl } | { at, event: 'new' }], t: last change }. Due is worked out from the rows, never saved.
+const LADDER = [.5, 1.5, 5, 10, 30, 240, 720, 2880, 7200, 20160, 43200], NAMES = ['30 s', '90 s', '5 min', '10 min', '30 min', '4 h', '12 h', '2 d', '5 d', '14 d', '30 d'];
+const last = r => r?.rows?.at(-1), ivlOf = r => last(r)?.ivl ?? 0;
+const dueAt = r => { const x = last(r); return x ? x.at + (x.ivl ?? 0) * MIN : 0; };
+const stepOf = ivl => LADDER.reduce((b, m, i) => (Math.abs(m - ivl) < Math.abs(LADDER[b] - ivl) ? i : b), 0);
+const next = r => { const v = ivlOf(r); return v ? { good: LADDER.find(m => m > v + 1e-9) ?? LADDER.at(-1), forgot: v > 5 ? 5 : LADDER[Math.max(0, stepOf(v) - 1)] } : { good: 5, forgot: .5 }; };
+const nameOf = m => NAMES[stepOf(m)];
+
+// ---- text with formulas ----
+const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const tex = (s, big) => { try { return katex.renderToString(s, { displayMode: big, throwOnError: false }); } catch { return esc(s); } };
+const html = s => s.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map(p => (p.startsWith('$$') ? tex(p.slice(2, -2), true) : p[0] === '$' ? tex(p.slice(1, -1)) : esc(p))).join('');
+const answer = c => `<div>${html(c.back)}</div>${c.gap ? `<div class="ex">${html(c.gap).replace(/\{\{([^{}]*)\}\}/g, '<b>$1</b>')}</div>` : ''}${c.note ? `<div class="no">${html(c.note)}</div>` : ''}`;
+
+// ---- what is kept ----
+let topics = [], byId = {}, ids = [], facts = {}, save = null;       // save(id): to the account, when there is one
+const isRec = r => r && typeof r === 'object' && Array.isArray(r.rows) && Number.isFinite(r.t) && ['learning', 'known', null].includes(r.level ?? null) && r.rows.every(x => x && Number.isFinite(x.at) && (x.ivl === undefined || (Number.isFinite(x.ivl) && x.ivl >= 0)));
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(facts)); } catch { /* no storage here */ } };
+try { for (const [k, r] of Object.entries(JSON.parse(localStorage.getItem(KEY)) ?? {})) if (isRec(r)) facts[k] = r; } catch { /* nothing yet */ }
+const put = (id, r) => { facts[id] = { level: r.level ?? null, rows: r.rows, t: Date.now() }; keep(); save?.(id); };
+const merge = other => { let n = 0; for (const [k, r] of Object.entries(other)) if (isRec(r) && r.t > (facts[k]?.t ?? 0)) { facts[k] = { level: r.level ?? null, rows: r.rows.map(x => ({ ...x })), t: r.t }; n++; } if (n) keep(); return n; };
+
+// ---- which card comes ----
+let cur = null, shown = false, since = null, done = [], timer = 0;
+const learning = () => ids.filter(id => facts[id]?.level === 'learning'), fresh = () => ids.filter(id => !facts[id]?.level);
+function queue(t = Date.now()) {
+  const l = learning().sort((a, b) => dueAt(facts[a]) - dueAt(facts[b])), due = l.filter(id => dueAt(facts[id]) <= t);
+  return since === null ? due : [...due, ...l.filter(id => !due.includes(id) && last(facts[id]).at < since)];
+}
+function pick() { const q = queue(); cur = q[0] ?? null; shown = false; if (!cur) since = null; draw(); }
+const inTime = ms => { const m = ms / MIN; return m < 1 ? 'less than a minute' : m < 60 ? `${Math.ceil(m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`; };
+const btn = (text, cls, on, sub) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; if (sub) { const s = document.createElement('small'); s.textContent = sub; b.append(s); } b.onclick = on; return b; };
+
+function draw() {
+  clearTimeout(timer);
+  const q = queue(), n = fresh().length, acts = [];
+  $('undo').hidden = !done.length;
+  $('back').hidden = !shown; $('steps').hidden = !cur;
+  if (cur) {
+    const c = byId[cur], r = facts[cur], to = next(r), v = ivlOf(r);
+    $('count').textContent = `${q.length} to go · ${c.topic}`;
+    $('front').innerHTML = html(c.front);
+    $('back').innerHTML = shown ? answer(c) : '';
+    const at = v ? stepOf(v) : -1;
+    $('steps').innerHTML = NAMES.map((x, i) => `<div class="${i === at ? 'now' : i < at ? 'past' : ''}"><i></i><span>${x}</span></div>`).join('');
+    $('steps').setAttribute('aria-label', v ? `The last interval was ${nameOf(v)}` : 'A new card');
+    if (shown) acts.push(btn('Forgot', 'forgot', () => reply('forgot'), `again in ${nameOf(to.forgot)}`), btn('Good', 'main', () => reply('good'), `again in ${nameOf(to.good)}`));
+    else acts.push(btn('Show answer', 'main wide', show));
+  } else {
+    const l = learning(), soon = l.length ? Math.min(...l.map(id => dueAt(facts[id]))) - Date.now() : null, known = ids.length - l.length - n;
+    $('count').textContent = `${l.length} learning · ${n} new${known ? ` · ${known} known` : ''}`;
+    $('front').textContent = !l.length ? (n ? `${ids.length} cards, from abelian groups to Mahler measure` : 'You know every card') : `Nothing is due. The next card comes in ${inTime(Math.max(0, soon))}.`;
+    if (n) acts.push(btn(`Learn ${Math.min(NEW, n)} new cards`, 'main wide', learn));
+    if (l.length) acts.push(btn(`Practise all ${l.length} now`, 'wide', () => { since = Date.now(); pick(); }));
+    if (soon !== null) timer = setTimeout(() => { if (!cur) pick(); }, Math.min(30000, Math.max(300, soon + 50)));
+  }
+  $('acts').replaceChildren(...acts);
+}
+function show() { if (!cur || shown) return; shown = true; draw(); $('card').scrollTop = 0; }
+function reply(kind) {
+  if (!cur || !shown) return;
+  const r = facts[cur], ivl = next(r)[kind];
+  done.push([[cur, r]]);
+  put(cur, { level: 'learning', rows: [...r.rows, { at: Date.now(), answer: kind, ivl }] });
+  pick(); $('card').scrollTop = 0;
+}
+function learn() {
+  const at = Date.now(), some = fresh().slice(0, NEW);
+  done.push(some.map(id => [id, facts[id]]));
+  some.forEach((id, i) => { const rows = facts[id]?.rows ?? []; put(id, { level: 'learning', rows: rows.length ? rows : [{ at: at - NEW + i, event: 'new' }] }); });
+  pick();
+}
+function undo() {
+  const was = done.pop(); if (!was) return;
+  was.forEach(([id, r]) => put(id, r ?? { level: null, rows: [] }));
+  if (was.length === 1 && facts[was[0][0]].level === 'learning') { cur = was[0][0]; shown = true; draw(); } else pick();
+  if (!$('all').hidden) list();
+}
+$('undo').onclick = undo;
+document.addEventListener('keydown', e => {
+  if ($('review').hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (k === 'z' || k === 'u') undo();
+  else if (!shown && (k === ' ' || k === 'enter') && cur && !e.target.closest('header,#undo')) { e.preventDefault(); show(); }
+  else if (shown && k === '1') reply('forgot');
+  else if (shown && (k === '2' || ((k === ' ' || k === 'enter') && !e.target.closest('button')))) { e.preventDefault(); reply('good'); }
+});
+
+// ---- all cards ----
+const open = new Set();
+function state(id) { const r = facts[id]; return !r?.level ? 'new' : r.level === 'known' ? 'known' : dueAt(r) <= Date.now() ? 'due' : `in ${inTime(dueAt(r) - Date.now())}`; }
+function list() {
+  const want = $('find').value.trim().toLowerCase(), out = [];
+  for (const t of topics) {
+    const cs = t.cards.filter(c => [c.front, c.back, c.gap, c.note].join(' ').toLowerCase().includes(want));
+    if (!cs.length) continue;
+    out.push(`<h2>${esc(t.name)}</h2><div class="in">${cs.map(c => `<details class="c" data-id="${esc(c.id)}"${open.has(c.id) ? ' open' : ''}><summary><span>${html(c.front)}</span><em>${esc(state(c.id))}</em></summary><div class="a">${answer(c)}</div><div class="b">${facts[c.id]?.level === 'learning' ? '' : '<button type="button" data-do="learning">Learn</button>'}${facts[c.id]?.level === 'known' ? '' : '<button type="button" data-do="known">I know it</button>'}${facts[c.id]?.rows.length ? '<button type="button" data-do="again">Start again</button>' : ''}</div></details>`).join('')}</div>`);
+  }
+  $('list').innerHTML = out.join('') || '<p style="margin-top:20px">No card has these words.</p>';
+}
+$('find').oninput = list;
+$('list').addEventListener('toggle', e => { const id = e.target.dataset?.id; if (id) e.target.open ? open.add(id) : open.delete(id); }, true);
+$('list').onclick = e => {
+  const b = e.target.closest('button[data-do]'); if (!b) return;
+  const id = b.closest('.c').dataset.id, r = facts[id], rows = r?.rows ?? [], start = { at: Date.now(), event: 'new' };
+  done.push([[id, r]]);
+  put(id, b.dataset.do === 'known' ? { level: 'known', rows } : { level: 'learning', rows: b.dataset.do === 'again' ? [...rows, start] : rows.length ? rows : [start] });
+  list(); document.querySelector(`.c[data-id="${id}"] summary`)?.focus();
+};
+const tell = t => { $('said').textContent = t; };
+const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); tell(ok); } catch { $('paste').value = text; $('paste').select(); tell('Copying is blocked here. The text is in the box: copy it from there.'); } };
+$('copy').onclick = () => copy(JSON.stringify({ app: KEY, facts }), 'Progress copied.');
+$('cards-copy').onclick = async () => { try { const r = await fetch('polymath-cards.txt'); if (!r.ok) throw 0; await copy(await r.text(), 'Cards copied. In Polymath, open Your cards and paste them.'); } catch { tell('The cards could not be read. Check the connection and try again.'); } };
+$('take').onclick = () => {
+  try { const x = JSON.parse($('paste').value); if (x.app !== KEY) throw 0; const was = { ...facts }, n = merge(x.facts ?? {}); for (const k in facts) if (facts[k] !== was[k]) save?.(k); tell(n ? `${n} card${n === 1 ? "" : "s"} brought in.` : 'Everything here is as new already.'); $('paste').value = ''; list(); pick(); }
+  catch { tell('This is not progress copied from Maths cards.'); }
+};
+function page() {
+  const all = location.hash === '#all';
+  $('all').hidden = !all; $('review').hidden = all;
+  $('go-all').setAttribute('aria-pressed', all); $('go-review').setAttribute('aria-pressed', !all);
+  if (!topics.length) return;
+  if (all) list(); else if (!cur || facts[cur]?.level !== 'learning') pick(); else draw();
+}
+$('go-all').onclick = () => { location.hash = 'all'; }; $('go-review').onclick = () => { location.hash = 'review'; };
+addEventListener('hashchange', page);
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { if (merge(JSON.parse(e.newValue))) cur ? draw() : pick(); } catch { /* not ours */ } });
+
+// ---- in Claude the progress is kept in the account, on every device; elsewhere in this browser ----
+const where = t => { $('where').textContent = t; };
+async function account() {
+  if (!window.claude?.use) return where('Saved in this browser only.');
+  where('Saved in this browser. Looking for your account…');
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), me = await user?.id();
+  if (!db || !me) return where('Saved in this browser only: your account cannot be reached here.');
+  const col = db.collection(`data/users/${me}/lists/srs`), busy = new Set(), again = new Set();
+  const write = async id => {
+    if (busy.has(id)) return again.add(id);
+    busy.add(id);
+    try { await col.doc(id).set(JSON.parse(JSON.stringify(facts[id]))); } catch { where('The last answer is saved in this browser, not yet in your account.'); }
+    busy.delete(id);
+    if (again.delete(id)) write(id);
+  };
+  let first = true;
+  const slow = setTimeout(() => where('Saved in this browser. Your account does not answer yet.'), 10000);
+  col.onSnapshot(s => {
+    const got = Object.fromEntries(s.docs.map(d => [d.id, d.data()])), n = merge(got);
+    if (!s.metadata.fromCache) {
+      clearTimeout(slow); where('Saved in your Claude account, for all your devices.');
+      if (first) { first = false; save = write; for (const id in facts) if (facts[id].t > (got[id]?.t ?? 0)) write(id); }
+    }
+    if (n && topics.length) { if (!$('all').hidden) list(); else if (!cur || facts[cur]?.level !== 'learning') pick(); else if (!shown) draw(); }
+  }, () => { clearTimeout(slow); save = null; where('Saved in this browser only: the account is not reachable now.'); });
+}
+
+// ---- start ----
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ cur, shown, since, find: $('find').value, paste: $('paste').value }));
+async function start(d = {}) {
+  try {
+    const r = await fetch('cards.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
+    topics = (await r.json()).topics;
+  } catch { $('count').textContent = ''; $('front').textContent = 'The cards did not load. Check the connection.'; $('acts').replaceChildren(btn('Try again', 'main wide', () => start(d))); return; }
+  for (const t of topics) for (const c of t.cards) { byId[c.id] = { ...c, topic: t.name }; ids.push(c.id); }
+  $('find').value = d.find ?? ''; $('paste').value = d.paste ?? ''; since = d.since ?? null;
+  if (d.cur && facts[d.cur]?.level === 'learning') { cur = d.cur; shown = !!d.shown; }
+  page();
+}
+hot?.ready ? hot.ready(d => start(d ?? {})) : start();
+account();
+}
+</script>
+</body>
+</html>
